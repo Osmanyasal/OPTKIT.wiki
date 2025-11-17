@@ -22,6 +22,8 @@ This behavior is similar to using the command `perf stat -a`, which collects per
 
 By combining both `perf_event_open` and `msr-safe`, OPTKIT offers a comprehensive toolkit for performance and energy monitoring across diverse hardware platforms and configurations, giving users the best of both worlds in terms of accuracy and ease of use.
 
+These entries list several macros provided by OPTKIT. All of them use RAII (except frequency settings which take place immediately), so each one automatically measures the scope in which it’s defined.
+
 ```cpp
 #include <optkit.hh>
 int main(){ 
