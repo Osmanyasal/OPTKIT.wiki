@@ -112,6 +112,33 @@ static const MetricBuilder<uint64_t> &ipc()
 ```
 
 ---
+## Energy
+| Metric | Description |
+|--------|--------------|
+| **watt_hour** | `energy_joules / 3600` — Energy consumption in watt-hours (Wh). Converted from joules for easier interpretation of power usage. |
+| **kilo_edp** | `(energy_joules * duration_ms) / 1000` — Energy-Delay Product in kilo-joule-seconds (kJ·s). Combines energy efficiency and performance; lower values indicate better energy-performance trade-off. |
+
+## Disk
+
+| Metric | Description |
+|--------|--------------|
+| **logical_read_per_syscall** | `rchar / syscr` — Average bytes per read syscall. Larger values suggest better batching; values < 4KB may indicate inefficient small reads. |
+| **logical_write_per_syscall** | `wchar / syscw` — Average bytes per write syscall. Larger values suggest better batching; values < 4KB may indicate inefficient small writes. |
+| **physical_read_cache_hit_rate** | `100 * (1 - read_bytes/rchar)` — Percentage of read operations served from cache. 100% = all reads from cache, 0% = all reads from disk. |
+| **physical_write_cache_hit_rate** | `100 * (1 - write_bytes/wchar)` — Percentage of write operations served by cache/buffering. 100% = all writes cached/buffered, 0% = all writes go directly to disk. |
+| **io_amplification_factor** | `(read_bytes + write_bytes) / (rchar + wchar)` — Disk I/O amplification. Values > 1.0 indicate amplification (e.g., compression, encryption); values < 1.0 indicate good caching; values near 0 indicate mostly cached operations. |
+| **read_amplification_factor** | `read_bytes / rchar` — Read amplification. Values > 1.0 are unusual; values < 1.0 indicate caching effectiveness; values near 0 mean almost all reads are cached. |
+| **write_amplification_factor** | `write_bytes / wchar` — Write amplification. Values ≥ 1.0 may indicate extra internal writes (journaling, SSD overhead); values close to 1.0 indicate little amplification; values < 1.0 suggest write buffering or caching. |
+| **logical_read_per_write** | `rchar / wchar` — Read/Write operation ratio. > 1.0 = read-heavy workload, < 1.0 = write-heavy workload. |
+| **logical_io_per_syscall** | `(rchar + wchar) / (syscr + syscw)` — Logical I/O per syscall. Higher values indicate fewer syscalls for the same I/O volume; values < 1KB suggest very inefficient syscall patterns; values > 64KB suggest good I/O batching. |
+| **disk_utilization_rate** | `100 * (read_bytes + write_bytes) / (rchar + wchar)` — Percentage of logical I/O that actually hit the disk. Lower values indicate better caching; values near 100% suggest poor cache utilization or sync I/O. |
+| **syscall_iops** | `(syscr + syscw) / duration_sec` — I/O syscalls per second. |
+| **logical_iops** | `((rchar + wchar) / 4096) / duration_sec` — Logical I/O operations per second (application-visible, assuming 4KB blocks). |
+| **physical_iops** | `((read_bytes + write_bytes) / 4096) / duration_sec` — Physical I/O operations per second (block-device level, assuming 4KB blocks). |
+
+---
+
+## CPU
 
 ### CPU Utilization
 
@@ -121,7 +148,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### Cache Metrics
+### Cache
 
 | Metric | Description |
 |--------|--------------|
@@ -134,7 +161,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### Branch Metrics
+### Branch
 
 | Metric | Description |
 |--------|--------------|
@@ -170,7 +197,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### Instruction-per-Event Metrics
+### Instruction-per-Event
 
 | Metric | Description |
 |--------|--------------|
@@ -183,7 +210,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### Floating-Point & Vector Metrics
+### Floating-Point & Vector
 
 | Metric | Description |
 |--------|--------------|
