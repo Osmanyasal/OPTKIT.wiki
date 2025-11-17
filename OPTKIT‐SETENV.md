@@ -1,0 +1,1 @@
+OPTKIT-SETENV is a comprehensive system environment configuration tool designed to set, tune, and isolate system parameters for reproducible, low-noise, and energy-aware benchmarking and profiling. It integrates closely with OPTKIT's profiling ecosystem but can be used standalone to control CPU, memory, disk, OS, GPU, and cgroup resources.
