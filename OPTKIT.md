@@ -18,8 +18,9 @@ OPTKIT uses the `perf_event_open` system call to monitor both PMU (Performance M
 - `spdlog` for advanced logging capabilities
 - `python3` for various utility tools
 - `msr-safe (optional)` library for direct CPU MSR access -- please install manually [check how to](https://github.com/LLNL/msr-safe)
+- `carm-roofline (optional)` to get roofline limits [check how to](https://github.com/champ-hub/carm-roofline)
   
-Each utility is automatically built locally and linked during compilation except msr-safe which requires admin priviledges to load the module and mrs\_allowlist under `/dev/cpu/msr_allowlist`. 
+Each utility is automatically built locally and linked during compilation except carm-roofline and msr-safe which requires admin priviledges to load the module and mrs\_allowlist under `/dev/cpu/msr_allowlist`. 
 
 **note:** users also need to update the msr_allowlist, they can find their list under `lib/msr-safe/allowlists`, they need to remove comment. `(0x620 for uncore frequency in intel cpus)`
 
@@ -34,7 +35,4 @@ Each utility is automatically built locally and linked during compilation except
 - **Performance**: PMU events monitoring with architecture-specific optimizations
 - **Disk I/O**: Comprehensive disk performance profiling
 - **Temperature**: CPU and GPU temperature monitoring
-- **Frequency**: Real-time frequency monitoring and control
-- **Memory**: Memory info
-
-The functionality of OPTKIT depends on its utility programs, as outlined above.
+- **Frequency**: Real-time frequency monitoring and control 
