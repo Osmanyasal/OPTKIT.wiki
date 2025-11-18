@@ -85,3 +85,45 @@ NOTE:
 
 ### Examples of optkit-cli
 
+In the optkit/examples directory there is nas_bench suite which NPB3.4-OMP is executed on the following device
+
+```bash
+            .-/+oossssoo+/-.               XXXXXXXXXXXXXXXX 
+        `:+ssssssssssssssssss+:`           ---------------- 
+      -+ssssssssssssssssssyyssss+-         OS: Ubuntu 24.04.3 LTS x86_64 
+    .ossssssssssssssssssdMMMNysssso.       Host: MS-7E51 1.0 
+   /ssssssssssshdmmNNmmyNMMMMhssssss/      Kernel: 6.14.0-33-generic 
+  +ssssssssshmydMMMMMMMNddddyssssssss+     Uptime: 6 days, 5 hours, 36 mins 
+ /sssssssshNMMMyhhyyyyhmNMMMNhssssssss/    Packages: 2704 (dpkg), 17 (snap) 
+.ssssssssdMMMNhsssssssssshNMMMdssssssss.   Shell: bash 5.2.21 
++sssshhhyNMMNyssssssssssssyNMMMysssssss+   Resolution: 2560x1440, 1080x1920 
+ossyNMMMNyMMhsssssssssssssshmmmhssssssso   DE: GNOME 46.0 
+ossyNMMMNyMMhsssssssssssssshmmmhssssssso   WM: Mutter 
++sssshhhyNMMNyssssssssssssyNMMMysssssss+   WM Theme: Adwaita 
+.ssssssssdMMMNhsssssssssshNMMMdssssssss.   Theme: Yaru-dark [GTK2/3] 
+ /sssssssshNMMMyhhyyyyhdNMMMNhssssssss/    Icons: Yaru [GTK2/3] 
+  +sssssssssdmydMMMMMMMMddddyssssssss+     Terminal: x-terminal-emul 
+   /ssssssssssshdmNNNNmyNMMMMhssssss/      CPU: AMD Ryzen 9 7950X (32) @ 5.883GHz 
+    .ossssssssssssssssssdMMMNysssso.       GPU: AMD ATI 70:00.0 Raphael 
+      -+sssssssssssssssssyyyssss+-         GPU: NVIDIA GeForce RTX 5080 
+        `:+ssssssssssssssssss+:`           Memory: 12491MiB / 63341MiB 
+            .-/+oossssoo+/-.
+```
+
+```
+$ optkit-cli stat --bench core-scaling -m carm -- ./ep.C.x
+$ optkit-cli report */*
+```
+<img width="900" height="500" alt="exec_time_per_core" src="https://github.com/user-attachments/assets/6db0418a-4dcc-451d-bfce-a5e0fcfb8d74" />
+
+<img width="900" height="500" alt="carm_roofline_AVX2" src="https://github.com/user-attachments/assets/8e394274-3932-43a5-96f4-f980e114c1b1" />
+
+
+Likewise for topdown
+```
+$ optkit-cli stat --bench core-scaling -m topdown_l1 -- ./ep.C.x
+$ optkit-cli report */*
+```
+<img width="900" height="500" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/b90a5d12-71ae-4ff4-93c6-f62d7da8be0a" />
+
+
