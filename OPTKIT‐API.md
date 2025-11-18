@@ -81,7 +81,7 @@ int main(){
 }
 ```
 
-### Supported Metrics in OPTKIT
+## Supported Metrics in OPTKIT
 
 This document lists all currently supported performance and energy metrics in **OptKit**.  
 Each metric is implemented via a `MetricBuilder<T>` function and categorized by domain. Althoguh we support many important metrics, users of the library are free to implement their own metrics and pass to a Profiler.
@@ -112,13 +112,13 @@ static const MetricBuilder<uint64_t> &ipc()
 ```
 
 ---
-#### Energy
+### Energy
 | Metric | Description |
 |--------|--------------|
 | **watt_hour** | `energy_joules / 3600` — Energy consumption in watt-hours (Wh). Converted from joules for easier interpretation of power usage. |
 | **kilo_edp** | `(energy_joules * duration_ms) / 1000` — Energy-Delay Product in kilo-joule-seconds (kJ·s). Combines energy efficiency and performance; lower values indicate better energy-performance trade-off. |
 
-#### Disk
+### Disk
 
 | Metric | Description |
 |--------|--------------|
@@ -138,7 +138,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-## CPU
+### CPU
 
 #### CPU Utilization
 
