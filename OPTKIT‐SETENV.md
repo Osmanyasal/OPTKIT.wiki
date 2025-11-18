@@ -24,6 +24,12 @@ optkit-setenv --config ./benchmark-env.json
 optkit-setenv --restore
 ```
 
+### Requirements
+
+- Root privileges (or `CAP_SYS_ADMIN`) are required for many operations.
+- Supported on Linux systems with appropriate kernel interfaces.
+- GPU controls require NVIDIA or ROCm drivers and libraries.
+
  
 
 ### CPU Controls
@@ -113,11 +119,5 @@ optkit-setenv --restore
 | Profile presets       | `--profile=<name>`             | e.g., `low-noise`, `energy-saving` | Apply predefined setting profiles.           |
 | Verbose logging      | `--verbose`                    | (flag)                      | Print detailed logs of actions.                |
 | Log output to file    | `--logfile=<path>`             | File path                   | Write logs to a file.                           |
-
-### Requirements
-
-- Root privileges (or `CAP_SYS_ADMIN`) are required for many operations.
-- Supported on Linux systems with appropriate kernel interfaces.
-- GPU controls require NVIDIA or ROCm drivers and libraries.
 
 </details>
