@@ -112,13 +112,13 @@ static const MetricBuilder<uint64_t> &ipc()
 ```
 
 ---
-## Energy
+#### Energy
 | Metric | Description |
 |--------|--------------|
 | **watt_hour** | `energy_joules / 3600` — Energy consumption in watt-hours (Wh). Converted from joules for easier interpretation of power usage. |
 | **kilo_edp** | `(energy_joules * duration_ms) / 1000` — Energy-Delay Product in kilo-joule-seconds (kJ·s). Combines energy efficiency and performance; lower values indicate better energy-performance trade-off. |
 
-## Disk
+#### Disk
 
 | Metric | Description |
 |--------|--------------|
@@ -140,7 +140,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ## CPU
 
-### CPU Utilization
+#### CPU Utilization
 
 | Metric | Description |
 |--------|--------------|
@@ -148,7 +148,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### Cache
+#### Cache
 
 | Metric | Description |
 |--------|--------------|
@@ -161,7 +161,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### Branch
+#### Branch
 
 | Metric | Description |
 |--------|--------------|
@@ -169,7 +169,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### TLB Metrics
+#### TLB Metrics
 
 | Metric | Description |
 |--------|--------------|
@@ -179,7 +179,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### Latency & Parallelism
+#### Latency & Parallelism
 
 | Metric | Description |
 |--------|--------------|
@@ -189,7 +189,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### DRAM Bandwidth
+#### DRAM Bandwidth
 
 | Metric | Description |
 |--------|--------------|
@@ -197,7 +197,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### Instruction-per-Event
+#### Instruction-per-Event
 
 | Metric | Description |
 |--------|--------------|
@@ -210,7 +210,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### Floating-Point & Vector
+#### Floating-Point & Vector
 
 | Metric | Description |
 |--------|--------------|
@@ -228,7 +228,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### Software Prefetch
+#### Software Prefetch
 
 | Metric | Description |
 |--------|--------------|
@@ -236,7 +236,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### Topdown (Pipeline Utilization) — Level 1
+#### Topdown (Pipeline Utilization) — Level 1
 
 | Metric | Description |
 |--------|--------------|
@@ -248,7 +248,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### Topdown — Level 2
+#### Topdown — Level 2
 
 | Metric | Description |
 |--------|--------------|
@@ -263,7 +263,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### Aggregated & Composite Metrics
+#### Aggregated & Composite Metrics
 
 | Metric | Description |
 |--------|--------------|
