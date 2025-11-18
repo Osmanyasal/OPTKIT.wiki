@@ -126,4 +126,14 @@ $ optkit-cli report */*
 ```
 <img width="900" height="500" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/b90a5d12-71ae-4ff4-93c6-f62d7da8be0a" />
 
+For frequency scaling, it automatically performs core-uncore scaling and generates EDP, Energy and Execution time heatmaps. Since this is an AMD device, it only scales the core frequency. According to that below has the EDP and execution time heatmaps
+```
+$ optkit-cli stat --bench freq-scaling -- ./ep.C.x
+$ optkit-cli report */*
+```
+
+As can be seen, the most energy x time performant is at 3.8 GHz
+<img width="1400" height="420" alt="heatmap_energy_pkg" src="https://github.com/user-attachments/assets/bce810d5-faea-43af-9456-716bfe2cdb31" />
+<img width="1400" height="420" alt="heatmap_duration_ms" src="https://github.com/user-attachments/assets/3dcf1bf7-398f-474c-86e9-3beac9574705" />
+<img width="1400" height="420" alt="heatmap_kilo_edp_pkg" src="https://github.com/user-attachments/assets/dfd4217c-3fef-474b-86d1-c006d2807eb3" />
 
