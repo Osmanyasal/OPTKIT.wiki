@@ -286,7 +286,7 @@ static const MetricBuilder<uint64_t> &ipc()
 
 ---
 
-### Examples of OPTKIT-CLI
+## Examples of OPTKIT-CLI
 
 Following is a simplified example of data-packing and its analysis. More examples and complete solutions can be found under /examples/*
 
@@ -360,7 +360,7 @@ int main()
     return 0;
 }
 ```
-## Performance Analysis Results ##
+# Performance Analysis Results ##
 
 ### Memory Layout Impact on Performance
 
