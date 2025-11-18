@@ -360,13 +360,13 @@ int main()
     return 0;
 }
 ```
-## Performance Analysis Results ##
+### Performance Analysis Results ##
 
-### Memory Layout Impact on Performance
+#### Memory Layout Impact on Performance
 
 This benchmark demonstrates the dramatic impact of data structure packing on memory-bound operations. By reordering struct members to eliminate padding, we achieved a **7.07x speedup** while processing the same data.
 
-### Struct Size Comparison
+#### Struct Size Comparison
 
 | Version | Struct Size | Memory Footprint | Improvement |
 |---------|-------------|------------------|-------------|
@@ -378,23 +378,23 @@ The optimized version achieves an 80% reduction in memory footprint by:
 - Reordering fields from largest to smallest alignment requirements
 - Using smaller data types where precision allows
 
-### Cache Performance Analysis
+#### Cache Performance Analysis
 
-#### L1 Cache Misses Per Kilo-Instructions (L1 MPKI)
+##### L1 Cache Misses Per Kilo-Instructions (L1 MPKI)
 ```
 Original:  41.54 MPKI  →  41.54 L1 misses per 1000 instructions
 Optimized: 18.99 MPKI  →  54.3% reduction
 ```
 **Impact**: The optimized struct fits more data in L1 cache, reducing expensive memory accesses by over half.
 
-#### L2 Cache Misses Per Kilo-Instructions (L2 MPKI)
+##### L2 Cache Misses Per Kilo-Instructions (L2 MPKI)
 ```
 Original:  37.05 MPKI  →  401M total L2 misses
 Optimized: 18.34 MPKI  →  158M total L2 misses (60.4% reduction)
 ```
 **Impact**: Better cache utilization means fewer escalations to L2, and when L2 is accessed, it's more effective.
 
-#### L3 Cache Misses Per Kilo-Instructions (L3 MPKI)
+##### L3 Cache Misses Per Kilo-Instructions (L3 MPKI)
 ```
 Original:  7.29 MPKI   →  79M total L3 misses
 Optimized: 9.13 MPKI   →  79M total L3 misses (similar)
@@ -404,7 +404,7 @@ Optimized: 9.13 MPKI   →  79M total L3 misses (similar)
 - The absolute number of L3 misses is nearly identical (79M vs 79M)
 - What matters is the overall execution time, not just L3 MPKI in isolation
 
-### Why the Speedup is So Dramatic
+#### Why the Speedup is So Dramatic
 
 1. **Cache Line Efficiency**
    - CPU cache lines are typically 64 bytes
@@ -434,7 +434,7 @@ Optimized: 9.13 MPKI   →  79M total L3 misses (similar)
    - Better loop efficiency with smaller data
    - Compiler can optimize more aggressively with compact data
 
-### Real-World Implications
+#### Real-World Implications
 
 This 7x speedup translates to:
 - **7x higher throughput** for data processing pipelines
@@ -442,7 +442,7 @@ This 7x speedup translates to:
 - **86% reduction in CPU time** → lower cloud computing costs
 - **86% reduction in energy consumption** for the same workload
 
-### Key Takeaways
+#### Key Takeaways
 
 1. **Data layout matters as much as algorithms** - A 7x speedup from just reordering struct members!
 
@@ -452,7 +452,7 @@ This 7x speedup translates to:
 
 4. **Measure, don't guess** - The MPKI metrics clearly identify memory-bound bottlenecks and validate optimizations
 
-### Optimization Checklist for Memory-Bound Code
+#### Optimization Checklist for Memory-Bound Code
 
 ✅ Order struct members from largest to smallest to minimize padding  
 ✅ Use smallest data types that meet precision requirements  
