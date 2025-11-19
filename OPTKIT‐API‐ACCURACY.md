@@ -24,4 +24,3 @@ These values closely match OptKit’s own report:
 <img width="1117" height="393" alt="image" src="https://github.com/user-attachments/assets/69bd5776-0615-4a35-b1f1-10d2bb19ab75" />
 <img width="1117" height="393" alt="image" src="https://github.com/user-attachments/assets/815f55b6-7169-4dcc-9b0c-9991a793f915" />
 
-likewise l2 and l3 is also given
