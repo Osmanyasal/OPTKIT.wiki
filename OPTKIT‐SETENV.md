@@ -8,17 +8,9 @@ Users can either set values directly through CLI parameters or run `optkit-seten
 ### Example Commands
 
 ```bash
-# Disable SMT, fix CPU freq to 2800 MHz, set performance governor, drop caches, and disable THP
-optkit-setenv --smt=off --cpu-freq=2800 --governor=performance --drop-caches --thp=never
-
-# Limit CPU quota to 50ms per 100ms period, pin to CPUs 0-3, limit memory to 4GB
-optkit-setenv --cgroup-cpu-quota=50000 --cgroup-cpu-period=100000 --cgroup-cpuset=0-3 --cgroup-mem-limit=4G
-
-# Lock GPU freq and set power cap
-optkit-setenv --gpu-freq=lock:1200 --gpu-power-limit=150 --gpu-persistence=on
 
 # Load configuration from file
-optkit-setenv --config ./benchmark-env.json
+optkit-setenv ./env.json
 
 # Restore system to defaults
 optkit-setenv --restore
