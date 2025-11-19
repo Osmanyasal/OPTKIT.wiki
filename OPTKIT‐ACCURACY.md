@@ -1,0 +1,1 @@
+In this wiki page, we will execute the same benchmark on different architectures and compare results to perf and native performance tool (intel vtune, amd uprof etc.) to demonstrate how accurate OPTKIT is.
