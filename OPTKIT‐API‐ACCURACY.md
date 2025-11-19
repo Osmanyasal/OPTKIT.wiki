@@ -3,7 +3,7 @@ Here is a clean, Markdown-ready rewrite:
 
 ---
 
-This example mirrors the one in [[optkit-api-example](https://github.com/Osmanyasal/OPTKIT/wiki/OPTKIT%E2%80%90API#performance-analysis-results)](https://github.com/Osmanyasal/OPTKIT/wiki/OPTKIT%E2%80%90API#performance-analysis-results), but because `perf` measures the entire program, the patched section is commented out first and the original section is measured independently afterward.
+This example mirrors the one in [[optkit-api-example]](https://github.com/Osmanyasal/OPTKIT/wiki/OPTKIT%E2%80%90API#performance-analysis-results), but because `perf` measures the entire program, the patched section is commented out first and the original section is measured independently afterward.
 
 From the measurements:
 
