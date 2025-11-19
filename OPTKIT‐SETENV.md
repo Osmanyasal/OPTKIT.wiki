@@ -14,6 +14,8 @@ optkit-setenv --init
 # Load configuration from file (after changes)
 optkit-setenv ./env.json
 
+## execute some commands here or you application, which will run based on the configurations you set.
+
 # Restore system to defaults
 optkit-setenv --restore
 ```
