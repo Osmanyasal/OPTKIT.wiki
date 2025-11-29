@@ -57,29 +57,7 @@ optkit-setenv --restore
 | Malloc arena max      | `--arena-max=<number>` | Numeric                        | Limit number of malloc arenas.                      |
 | Memory locking        | `--mlock-all`          | (flag)                        | Lock all memory to prevent swapping.                |
 | OOM kill behavior     | `--oom-kill-task=<0\|1>` | `0` or `1`                    | Kernel OOM killer behavior.                          |
-
-### Disk & I/O Controls
-
-| Feature                | Flag                      | Possible Values                          | Description                                         |
-|------------------------|---------------------------|----------------------------------------|---------------------------------------------------|
-| I/O scheduler          | `--io-scheduler=<name>`   | `none`, `mq-deadline`, `cfq`, `bfq`   | Set I/O scheduler for block devices.                |
-| Flush disk cache       | `--sync-disk`             | (flag)                                | Force sync and drop caches before test.             |
-| Mount options          | `--mount-options=<path>:<options>` | e.g., `/mnt/data:noatime,nobarrier` | Remount filesystem with specific options.           |
-| Direct I/O usage       | `--use-direct-io`         | (flag)                                | Enable direct I/O bypassing page cache (app-level). |
-| Async I/O queue depth  | `--aio-max-nr=<number>`   | Numeric                              | Maximum number of asynchronous I/O requests.        |
-
-### OS & Kernel Tuning
-
-| Feature                | Flag                       | Possible Values                     | Description                                       |
-|------------------------|----------------------------|-----------------------------------|-------------------------------------------------|
-| IRQ balancing          | `--irqbalance=on\|off`       | `on`, `off`                      | Enable or disable IRQ balancing service.          |
-| IRQ affinity isolation | `--isolate-irqs=<cpus>`     | List or range of CPUs             | Pin IRQs to specified CPUs.                        |
-| CPU isolation          | `--isolate-cpus=<cpus>`     | List or range of CPUs             | Isolate CPUs from scheduler (kernel boot param). |
-| Kernel mitigations     | `--mitigations=on\|off`       | `on`, `off`                      | Enable or disable kernel security mitigations.   |
-| Kernel watchdogs       | `--disable-watchdogs`        | (flag)                          | Disable kernel watchdog timers.                    |
-| Scheduler tuning      | `--sched-min-granularity=<ms>` | Numeric ms                      | Set kernel scheduler minimum granularity.         |
-| File descriptor limits | `--ulimit-n=<number>`        | Numeric                        | Set max open file descriptors.                     |
-| Clocksource selection  | `--clocksource=<name>`       | `tsc`, `hpet`, `acpi_pm`       | Set kernel clocksource for timing.                 |
+ 
 
 ### GPU Controls (If NVIDIA/ROCm support compiled)
 
@@ -104,17 +82,5 @@ optkit-setenv --restore
 | Block IO read limit      | `--cgroup-io-limit-read=<major>:<minor>:<bytes>` | Device major:minor and limit (e.g., `8:0:10MB`) | Throttle read bandwidth.  |
 | Block IO write limit     | `--cgroup-io-limit-write=<major>:<minor>:<bytes>` | As above                     | Throttle write bandwidth.                          |
 | Freeze/thaw processes    | `--cgroup-freeze=freeze\|thaw`       | `freeze`, `thaw`              | Freeze or thaw processes in cgroup.               |
-
-### Runtime & Usability Options
-
-| Feature               | Flag                          | Possible Values               | Description                                   |
-|-----------------------|-------------------------------|------------------------------|-----------------------------------------------|
-| Dry-run mode          | `--dry-run`                    | (flag)                      | Print planned changes without applying.       |
-| Restore defaults      | `--restore`                    | (flag)                      | Restore system to default settings.           |
-| JSON config file      | `--config=<file>`              | File path                   | Load environment settings from JSON profile.  |
-| Save current state    | `--save-env=<file>`            | File path                   | Save current environment snapshot.            |
-| Profile presets       | `--profile=<name>`             | e.g., `low-noise`, `energy-saving` | Apply predefined setting profiles.           |
-| Verbose logging      | `--verbose`                    | (flag)                      | Print detailed logs of actions.                |
-| Log output to file    | `--logfile=<path>`             | File path                   | Write logs to a file.                           |
-
+ 
 </details>
