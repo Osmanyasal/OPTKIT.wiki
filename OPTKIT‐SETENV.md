@@ -44,7 +44,7 @@ optkit-setenv --restore
 | CPU affinity          | `--affinity=0-3`       | List or range of CPU cores         | Restrict benchmark processes to specified cores. |
 | P-State limits        | `--pstate-min=<%> --pstate-max=<%>` | Numeric percent (e.g., 80, 100) | Limit CPU P-State performance range.           |
 
-### Memory & NUMA Controls
+### Memory Controls
 
 | Feature               | Flag                   | Possible Values                   | Description                                       |
 |-----------------------|------------------------|---------------------------------|-------------------------------------------------|
@@ -52,7 +52,6 @@ optkit-setenv --restore
 | Static HugePages       | `--hugepages=<count>`  | Numeric count                   | Reserve number of 2MB hugepages.                  |
 | Drop page caches       | `--drop-caches`        | (flag)                         | Clear page cache, dentries, and inodes before run. |
 | Swappiness            | `--swappiness=<value>` | Numeric (0–100)                 | Kernel swap aggressiveness.                        |
-| NUMA memory policy    | `--numa-policy=<mode>` | `local`, `interleave`, `preferred=<node>` | NUMA memory allocation policy.              |
 | Malloc backend        | `--malloc=<name>`      | `glibc`, `jemalloc`, `tcmalloc` | Use a specific malloc implementation.             |
 | Malloc arena max      | `--arena-max=<number>` | Numeric                        | Limit number of malloc arenas.                      |
 | Memory locking        | `--mlock-all`          | (flag)                        | Lock all memory to prevent swapping.                |
