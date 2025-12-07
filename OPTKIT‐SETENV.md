@@ -8,6 +8,10 @@ Users can either set values directly through CLI parameters or run `optkit-seten
 ### Example Commands
 
 ```bash
+
+# create a backup env.json file (will be needed for restore)
+optkit-setenv --backup
+
 # create an empty env.json file
 optkit-setenv --init
 
