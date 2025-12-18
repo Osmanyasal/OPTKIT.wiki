@@ -69,5 +69,11 @@ MG - Multi-Grid on a sequence of meshes, long- and short-distance communication,
 | **Retiring** | 2.69% | double | metric |
 | **Frontend Bound** | 1.91% | double | metric |
 | **Bad Speculation** | 0.02% | double | metric |
+
+| Metric Name        | Value (%) | Data Type | Type   |
+| :---               | :---      | :---      | :---   |
+| **Backend Bound Memory** | 76.97%   | double    | metric |
+| **Backend Bound CPU**    | 8.87%    | double    | metric |
 <img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/26bbf702-0311-42cd-8be4-0c5ccec7fa2c" />
+
 
