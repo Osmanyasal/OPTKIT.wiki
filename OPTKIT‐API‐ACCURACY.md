@@ -154,5 +154,6 @@ EP - Embarrassingly Parallel
 
 `optkit-cli report */*`
 
-<img width="1000" height="640" alt="carm_roofline_AVX2" src="https://github.com/user-attachments/assets/3f0cdf78-6a1b-4846-b398-161a3aa44978" />
 <img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/e8e506fb-a2d8-434a-a2cb-459e490d0442" />
+<img width="1000" height="640" alt="carm_roofline_AVX2" src="https://github.com/user-attachments/assets/3f0cdf78-6a1b-4846-b398-161a3aa44978" />
+
