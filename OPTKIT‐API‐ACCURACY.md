@@ -25,43 +25,6 @@ Neofetch output of the machine executed is given below.
 | **GPU 2** | AMD ATI 71:00.0 Raphael |
 | **Memory** | 10037MiB / 63341MiB |
 
-
-***
-
-## IS Bench
-IS - Integer Sort, **random memory access**
-
-### Linux perf output
-
-`perf stat -M PipelineL1 ./is.C.x`
-
-| Raw Count        | Event Name                                   | Percentage / Category        | Time Scaling |
-| :---             | :---                                         | :---                         | :---         |
-| 79,459,860,366   | `de_src_op_disp.all`                         | 0.0% **Bad Speculation**     | (24.98%)     |
-| 157,148,659,952  | `ls_not_halted_cyc`                          | 8.4% **Retiring**            | (24.98%)     |
-| 79,209,156,424   | `ex_ret_ops`                                 | —                            | (24.98%)     |
-| 154,169,127,811  | `de_no_dispatch_per_slot.smt_contention`     | 16.3% **SMT Contention**     | (25.00%)     |
-| 157,164,937,644  | `ls_not_halted_cyc`                          | —                            | (25.00%)     |
-| 64,393,095,292   | `de_no_dispatch_per_slot.no_ops_from_frontend` | 6.8% **Frontend Bound**    | (25.03%)     |
-| 157,185,245,123  | `ls_not_halted_cyc`                          | —                            | (25.03%)     |
-| 644,399,656,510  | `de_no_dispatch_per_slot.backend_stalls`     | 68.3% **Backend Bound**      | (24.99%)     |
-| 157,184,396,515  | `ls_not_halted_cyc`                          | —                            | (24.99%)     |
-
-### OPTKIT output
-
-`optkit-cli --bench core-scaling -m topdown_l1 -- ./is.C.x`
-
-| Metric Name       | Value (%) | Data Type | Type   |
-| :---              | :---      | :---      | :---   |
-| **Frontend Bound**   | 5.06%    | double    | metric |
-| **SMT Contention**   | 17.73%   | double    | metric |
-| **Backend Bound**    | 69.11%   | double    | metric |
-| **Retiring**         | 8.24%    | double    | metric |
-| **Bad Speculation**  | 0.02%    | double    | metric |
-
-<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/73353a74-c998-47af-a96a-fb0b9935587d" />
-<img width="1000" height="640" alt="carm_roofline_AVX2" src="https://github.com/user-attachments/assets/58e8b3fa-c48f-4d59-8e05-c0fd36ababd3" />
-
 ***
 
 ## MG Bench
@@ -124,5 +87,41 @@ MG - Multi-Grid on a sequence of meshes, long- and short-distance communication,
 
 <img width="1000" height="640" alt="carm_roofline_AVX2" src="https://github.com/user-attachments/assets/1a4d6580-4b81-411a-bab6-29a38577495d" />
 
+*** 
+
+
+## IS Bench
+IS - Integer Sort, **random memory access**
+
+### Linux perf output
+
+`perf stat -M PipelineL1 ./is.C.x`
+
+| Raw Count        | Event Name                                   | Percentage / Category        | Time Scaling |
+| :---             | :---                                         | :---                         | :---         |
+| 79,459,860,366   | `de_src_op_disp.all`                         | 0.0% **Bad Speculation**     | (24.98%)     |
+| 157,148,659,952  | `ls_not_halted_cyc`                          | 8.4% **Retiring**            | (24.98%)     |
+| 79,209,156,424   | `ex_ret_ops`                                 | —                            | (24.98%)     |
+| 154,169,127,811  | `de_no_dispatch_per_slot.smt_contention`     | 16.3% **SMT Contention**     | (25.00%)     |
+| 157,164,937,644  | `ls_not_halted_cyc`                          | —                            | (25.00%)     |
+| 64,393,095,292   | `de_no_dispatch_per_slot.no_ops_from_frontend` | 6.8% **Frontend Bound**    | (25.03%)     |
+| 157,185,245,123  | `ls_not_halted_cyc`                          | —                            | (25.03%)     |
+| 644,399,656,510  | `de_no_dispatch_per_slot.backend_stalls`     | 68.3% **Backend Bound**      | (24.99%)     |
+| 157,184,396,515  | `ls_not_halted_cyc`                          | —                            | (24.99%)     |
+
+### OPTKIT output
+
+`optkit-cli --bench core-scaling -m topdown_l1 -- ./is.C.x`
+
+| Metric Name       | Value (%) | Data Type | Type   |
+| :---              | :---      | :---      | :---   |
+| **Frontend Bound**   | 5.06%    | double    | metric |
+| **SMT Contention**   | 17.73%   | double    | metric |
+| **Backend Bound**    | 69.11%   | double    | metric |
+| **Retiring**         | 8.24%    | double    | metric |
+| **Bad Speculation**  | 0.02%    | double    | metric |
+
+<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/73353a74-c998-47af-a96a-fb0b9935587d" />
+<img width="1000" height="640" alt="carm_roofline_AVX2" src="https://github.com/user-attachments/assets/58e8b3fa-c48f-4d59-8e05-c0fd36ababd3" />
 
 
