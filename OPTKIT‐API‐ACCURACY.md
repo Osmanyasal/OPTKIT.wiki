@@ -203,7 +203,7 @@ CG - Conjugate Gradient, **irregular memory access and communication**
 
 ***
 
-# SKL (Skylake)
+# Intel SKL (Skylake)
 
 `lscpu` output of the system is given below
 
