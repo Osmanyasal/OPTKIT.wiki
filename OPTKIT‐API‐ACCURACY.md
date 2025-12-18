@@ -35,8 +35,6 @@ MG - Multi-Grid on a sequence of meshes, long- and short-distance communication,
 
 `perf stat -M PipelineL1 ./mg.C.x`
 
-#### Performance Counter Stats: `./mg.C.x`
-
 | Raw Count | Event Name | Percentage / Category | Time Scaling |
 | :--- | :--- | :--- | :--- |
 | 302,003,605,324 | `de_src_op_disp.all` | 0.0% **Bad Speculation** | (25.00%) |
@@ -48,14 +46,6 @@ MG - Multi-Grid on a sequence of meshes, long- and short-distance communication,
 | 1,879,975,614,921 | `ls_not_halted_cyc` | — | (24.99%) |
 | 9,742,230,915,115 | `de_no_dispatch_per_slot.backend_stalls` | 86.4% **Backend Bound** | (25.00%) |
 | 1,880,029,819,619 | `ls_not_halted_cyc` | — | (25.00%) |
-
-#### Execution Summary
-
-| Metric | Time (Seconds) |
-| :--- | :--- |
-| **User Time** | 355.576s |
-| **System Time** | 4.409s |
-| **Elapsed (Wall) Time** | 12.245s |
 
 ### OPTKIT output
 
