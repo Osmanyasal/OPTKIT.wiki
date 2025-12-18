@@ -168,6 +168,7 @@ CG - Conjugate Gradient, **irregular memory access and communication**
 `perf stat -M PipelineL1 ./mg.C.x`
 
 | Raw Count        | Event Name                                   | Percentage / Category        | Time Scaling |
+| :---             | :---                                         | :---                         | :---         |
 | 679,787,438,259  | `de_src_op_disp.all`                         | 0.1% **Bad Speculation**     | (24.99%)     |
 | 2,475,638,180,691| `ls_not_halted_cyc`                          | 4.5% **Retiring**            | (24.99%)     |
 | 666,172,903,199  | `ex_ret_ops`                                 | —                            | (24.99%)     |
@@ -183,6 +184,7 @@ CG - Conjugate Gradient, **irregular memory access and communication**
 `optkit-cli --bench core-scaling -m topdown_l1 -- ./mg.C.x`
 
 | Metric Name       | Value (%) | Data Type | Type   |
+| :---              | :---      | :---      | :---   |
 | **Frontend Bound**   | 3.20%    | double    | metric |
 | **SMT Contention**   | 13.32%   | double    | metric |
 | **Backend Bound**    | 79.03%   | double    | metric |
