@@ -57,6 +57,7 @@ Neofetch output of the machine executed is given below.
 
 ### OPTKIT output
 `optkit-cli --bench core-scaling -m topdown_l1 -- ./mg.C.x`
+
 `optkit-cli report */*`
 | Metric Name | Value (%) | Data Type | Type |
 | :--- | :--- | :--- | :--- |
