@@ -3,7 +3,7 @@ In this wiki page, we will execute the same benchmarks on different architecture
 For Comparison, [NAS-OMP](https://www.nas.nasa.gov/software/npb.html) **is,ep,cg,mg and ft** benchmarks are selected
 
 ---
-## AMD ZEN4 
+# AMD ZEN4 
 
 Neofetch output of the machine executed is given below.
 
