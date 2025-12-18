@@ -70,6 +70,8 @@ MG - Multi-Grid on a sequence of meshes, long- and short-distance communication,
 | **Frontend Bound** | 1.91% | double | metric |
 | **Bad Speculation** | 0.02% | double | metric |
 
+`optkit-cli stat --bench core-scaling -m topdown_l2_be -- ./mg.C.x`
+
 | Metric Name        | Value (%) | Data Type | Type   |
 | :---               | :---      | :---      | :---   |
 | **Backend Bound Memory** | 76.97%   | double    | metric |
