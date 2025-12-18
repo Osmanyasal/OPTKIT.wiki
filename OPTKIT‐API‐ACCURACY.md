@@ -25,3 +25,43 @@ Neofetch output of the machine executed is given below.
 | **GPU 2** | AMD ATI 71:00.0 Raphael |
 | **Memory** | 10037MiB / 63341MiB |
 
+
+***
+
+## MG Bench
+
+`perf stat -M PipelineL1 ./mg.C.x`
+
+### Linux Perf output
+#### Performance Counter Stats: `./mg.C.x`
+
+| Raw Count | Event Name | Percentage / Category | Time Scaling |
+| :--- | :--- | :--- | :--- |
+| 302,003,605,324 | `de_src_op_disp.all` | 0.0% **Bad Speculation** | (25.00%) |
+| 1,879,463,387,099 | `ls_not_halted_cyc` | 2.7% **Retiring** | (25.00%) |
+| 300,943,668,690 | `ex_ret_ops` | — | (25.00%) |
+| 882,812,781,709 | `de_no_dispatch_per_slot.smt_contention` | 7.8% **SMT Contention** | (25.00%) |
+| 1,879,184,506,287 | `ls_not_halted_cyc` | — | (25.00%) |
+| 358,444,526,804 | `de_no_dispatch_per_slot.no_ops_from_frontend` | 3.2% **Frontend Bound** | (24.99%) |
+| 1,879,975,614,921 | `ls_not_halted_cyc` | — | (24.99%) |
+| 9,742,230,915,115 | `de_no_dispatch_per_slot.backend_stalls` | 86.4% **Backend Bound** | (25.00%) |
+| 1,880,029,819,619 | `ls_not_halted_cyc` | — | (25.00%) |
+
+#### Execution Summary
+
+| Metric | Time (Seconds) |
+| :--- | :--- |
+| **User Time** | 355.576s |
+| **System Time** | 4.409s |
+| **Elapsed (Wall) Time** | 12.245s |
+
+### OPTKIT output
+| Metric Name | Value (%) | Data Type | Type |
+| :--- | :--- | :--- | :--- |
+| **Backend Bound** | 85.83% | double | metric |
+| **SMT Contention** | 9.75% | double | metric |
+| **Retiring** | 2.69% | double | metric |
+| **Frontend Bound** | 1.91% | double | metric |
+| **Bad Speculation** | 0.02% | double | metric |
+<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/26bbf702-0311-42cd-8be4-0c5ccec7fa2c" />
+
