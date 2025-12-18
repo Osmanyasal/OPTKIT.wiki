@@ -30,9 +30,12 @@ Neofetch output of the machine executed is given below.
 
 ## MG Bench
 
-`perf stat -M PipelineL1 ./mg.C.x`
+MG - Multi-Grid on a sequence of meshes, long- and short-distance communication, memory intensive
 
 ### Linux Perf output
+
+`perf stat -M PipelineL1 ./mg.C.x`
+
 #### Performance Counter Stats: `./mg.C.x`
 
 | Raw Count | Event Name | Percentage / Category | Time Scaling |
