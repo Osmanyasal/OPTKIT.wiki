@@ -30,7 +30,7 @@ Neofetch output of the machine executed is given below.
 
 ## MG Bench
 
-MG - Multi-Grid on a sequence of meshes, long- and short-distance communication, memory intensive
+MG - Multi-Grid on a sequence of meshes, long- and short-distance communication, **memory intensive**
 
 ### Linux Perf output
 
