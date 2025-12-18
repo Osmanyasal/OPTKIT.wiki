@@ -77,6 +77,7 @@ MG - Multi-Grid on a sequence of meshes, long- and short-distance communication,
 | **Backend Bound CPU**    | 8.87%    | double    | metric |
 
 `optkit-cli report */*`
+
 <img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/26bbf702-0311-42cd-8be4-0c5ccec7fa2c" />
 
 
