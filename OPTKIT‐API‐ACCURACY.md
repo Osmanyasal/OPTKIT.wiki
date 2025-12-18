@@ -236,6 +236,49 @@ CG - Conjugate Gradient, **irregular memory access and communication**
 | **NUMA node1 CPU(s)** | 18-35                                  |
 
 
+## IS Bench
+IS - Integer Sort, **random memory access**
+
+### OPTKIT output
+
+`optkit-cli --bench core-scaling -m topdown_l1 -- ./is.C.x`
+
+| Metric Name       | Value (%) | Data Type | Type   |
+| :---              | :---      | :---      | :---   |
+| **Frontend Bound**   | 0.14%    | double    | metric |
+| **Backend Bound**    | 81.14%   | double    | metric |
+| **Retiring**         | 18.58%   | double    | metric |
+| **Bad Speculation**  | 0.14%    | double    | metric |
+
+<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/5d6fca34-927f-434e-b0ae-839c4127f600" />
+
+
+
+
+
+
+***
+
+## CG Bench
+
+CG - Conjugate Gradient, **irregular memory access and communication**
+
+### OPTKIT output
+
+`optkit-cli --bench core-scaling -m topdown_l1 -- ./cg.C.x`
+
+| Metric Name       | Value (%) | Data Type | Type   |
+| :---              | :---      | :---      | :---   |
+| **Frontend Bound**   | 1.42%    | double    | metric |
+| **Backend Bound**    | 82.05%   | double    | metric |
+| **Retiring**         | 15.72%   | double    | metric |
+| **Bad Speculation**  | 0.81%    | double    | metric |
+
+`optkit-cli report */*`
+
+<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/1bfb1660-4e19-4b55-a551-d4b9d273d807" />
+
+***
 
 ## EP Bench
 
