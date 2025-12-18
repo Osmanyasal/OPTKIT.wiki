@@ -1,26 +1,27 @@
-In this wiki page, we will execute the same benchmark on different architectures and compare results to perf and native performance tool (intel vtune, amd uprof etc.) to demonstrate how accurate OPTKIT is.
-Here is a clean, Markdown-ready rewrite:
+In this wiki page, we will execute the same benchmarks on different architectures and compare results to perf and native performance tool (intel vtune, amd uprof etc.) when possible to demonstrate how accurate OPTKIT is.
+
+For Comparison, [NAS-OMP](https://www.nas.nasa.gov/software/npb.html) **is,ep,cg,mg and ft** benchmarks are selected
 
 ---
+## AMD ZEN4 
 
-This example mirrors the one in [[optkit-api-example]](https://github.com/Osmanyasal/OPTKIT/wiki/OPTKIT%E2%80%90API#performance-analysis-results), but because `perf` measures the entire program, the patched section is commented out first and the original section is measured independently afterward.
+Neofetch output of the machine executed is given below.
 
-From the measurements:
-
-* **Original:**
-  `756410213 / 19351635598 * 1000 = 39.08 MPKI`
-
-* **Patched:**
-  `185005862 / 9718493937 * 1000 = 19.03 MPKI`
-
-These values closely match OptKit’s own report:
-
-* **Original:** 41.54 MPKI
-* **Optimized:** 18.99 MPKI
-
----
-
-
-<img width="1117" height="393" alt="image" src="https://github.com/user-attachments/assets/69bd5776-0615-4a35-b1f1-10d2bb19ab75" />
-<img width="1117" height="393" alt="image" src="https://github.com/user-attachments/assets/815f55b6-7169-4dcc-9b0c-9991a793f915" />
+| Category | Details |
+| :--- | :--- |
+| **OS** | Ubuntu 24.04.3 LTS x86_64 |
+| **Host** | MS-7E51 1.0 |
+| **Kernel** | 6.14.0-37-generic |
+| **Uptime** | 3 days, 1 hour, 6 mins |
+| **Packages** | 2765 (dpkg), 20 (snap) |
+| **Shell** | bash 5.2.21 |
+| **Resolution** | 2560x1440, 1080x1920 |
+| **DE** | GNOME 46.0 |
+| **WM / Theme** | Mutter / Adwaita |
+| **Theme / Icons** | Yaru-dark / Yaru [GTK2/3] |
+| **Terminal** | x-terminal-emul |
+| **CPU** | AMD Ryzen 9 7950X (32) @ 5.449GHz |
+| **GPU 1** | NVIDIA GeForce RTX 5080 |
+| **GPU 2** | AMD ATI 71:00.0 Raphael |
+| **Memory** | 10037MiB / 63341MiB |
 
