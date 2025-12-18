@@ -254,6 +254,47 @@ IS - Integer Sort, **random memory access**
 
 
 
+## MG Bench
+
+MG - Multi-Grid on a sequence of meshes, long- and short-distance communication, **memory intensive**
+
+### OPTKIT output
+
+`optkit-cli --bench core-scaling -m topdown_l1 -- ./mg.C.x`
+
+| Metric Name       | Value (%) | Data Type | Type   |
+| :---              | :---      | :---      | :---   |
+| **Frontend Bound**   | 0.75%    | double    | metric |
+| **Backend Bound**    | 80.87%   | double    | metric |
+| **Retiring**         | 17.97%   | double    | metric |
+| **Bad Speculation**  | 0.41%    | double    | metric |
+
+`optkit-cli report */*`
+
+<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/e34f54cd-f038-46ea-beba-51d53c92bf26" />
+
+
+***
+
+
+## EP Bench
+
+EP - Embarrassingly Parallel
+
+### OPTKIT output
+
+`optkit-cli --bench core-scaling -m topdown_l1 -- ./ep.C.x`
+
+| Metric Name       | Value (%) | Data Type | Type   |
+| :---              | :---      | :---      | :---   |
+| **Backend Bound**    | 31.58%   | double    | metric |
+| **Frontend Bound**   | 6.30%    | double    | metric |
+| **Bad Speculation**  | 23.20%   | double    | metric |
+| **Retiring**         | 38.92%   | double    | metric |
+
+`optkit-cli report */*`
+
+<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/a8f75f5a-34d9-4106-9848-7255c7de77c5" />
 
 
 
@@ -279,23 +320,3 @@ CG - Conjugate Gradient, **irregular memory access and communication**
 <img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/1bfb1660-4e19-4b55-a551-d4b9d273d807" />
 
 ***
-
-## EP Bench
-
-EP - Embarrassingly Parallel
-
-### OPTKIT output
-
-`optkit-cli --bench core-scaling -m topdown_l1 -- ./ep.C.x`
-
-| Metric Name       | Value (%) | Data Type | Type   |
-| :---              | :---      | :---      | :---   |
-| **Backend Bound**    | 31.58%   | double    | metric |
-| **Frontend Bound**   | 6.30%    | double    | metric |
-| **Bad Speculation**  | 23.20%   | double    | metric |
-| **Retiring**         | 38.92%   | double    | metric |
-
-`optkit-cli report */*`
-
-<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/a8f75f5a-34d9-4106-9848-7255c7de77c5" />
-
