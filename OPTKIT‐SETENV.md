@@ -8,8 +8,9 @@ Users can either set values directly through CLI parameters or run `optkit-seten
 ### Example Commands
 
 ```bash
+# backup current system settings (recommended)
+sudo su
 
-# create a backup env.json file (will be needed for restore)
 optkit-setenv --backup
 
 # create an empty env.json file
@@ -18,11 +19,16 @@ optkit-setenv --init
 # Load configuration from file (after changes)
 optkit-setenv ./env.json
 
-## execute some commands here or you application, which will run based on the configurations you set.
+# Execute script (optionally created for LD_PRELOAD settings)
+./optkit_execute_me.sh
+
+## Execute your program here!!
 ./<your_program>
 
-# Restore system to defaults
+# Restore system to defaults (backup file is restored as current settings)
 optkit-setenv --restore
+
+exit
 ```
 
 ### Requirements
