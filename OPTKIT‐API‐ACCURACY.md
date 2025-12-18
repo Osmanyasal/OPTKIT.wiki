@@ -115,3 +115,44 @@ IS - Integer Sort, **random memory access**
 <img width="1000" height="640" alt="carm_roofline_AVX2" src="https://github.com/user-attachments/assets/58e8b3fa-c48f-4d59-8e05-c0fd36ababd3" />
 
 
+***
+
+
+## EP Bench
+
+EP - Embarrassingly Parallel
+
+### Linux perf output
+
+`perf stat -M PipelineL1 ./ep.C.x`
+
+| Raw Count        | Event Name                                   | Percentage / Category        | Time Scaling |
+| :---             | :---                                         | :---                         | :---         |
+| 519,941,532,801  | `de_src_op_disp.all`                         | 4.1% **Bad Speculation**     | (25.02%)     |
+| 285,890,808,436  | `ls_not_halted_cyc`                          | 26.2% **Retiring**           | (25.02%)     |
+| 449,189,989,551  | `ex_ret_ops`                                 | —                            | (25.02%)     |
+| 575,077,821,606  | `de_no_dispatch_per_slot.smt_contention`     | 33.5% **SMT Contention**     | (24.99%)     |
+| 285,924,223,612  | `ls_not_halted_cyc`                          | —                            | (24.99%)     |
+| 111,258,834,547  | `de_no_dispatch_per_slot.no_ops_from_frontend` | 6.5% **Frontend Bound**    | (25.00%)     |
+| 285,995,464,055  | `ls_not_halted_cyc`                          | —                            | (25.00%)     |
+| 510,464,581,187  | `de_no_dispatch_per_slot.backend_stalls`     | 29.8% **Backend Bound**      | (25.00%)     |
+| 285,971,546,170  | `ls_not_halted_cyc`                          | —                            | (25.00%)     |
+
+### OPTKIT output
+
+`optkit-cli --bench core-scaling -m topdown_l1 -- ./mg.C.x`
+
+| Metric Name       | Value (%) | Data Type | Type   |
+| :---              | :---      | :---      | :---   |
+| **Frontend Bound**   | 6.25%    | double    | metric |
+| **SMT Contention**   | 32.85%   | double    | metric |
+| **Backend Bound**    | 30.67%   | double    | metric |
+| **Retiring**         | 26.07%   | double    | metric |
+| **Bad Speculation**  | 4.23%    | double    | metric |
+
+`optkit-cli --bench core-scaling -m carm-- ./mg.C.x`
+
+`optkit-cli report */*`
+
+<img width="1000" height="640" alt="carm_roofline_AVX2" src="https://github.com/user-attachments/assets/3f0cdf78-6a1b-4846-b398-161a3aa44978" />
+<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/e8e506fb-a2d8-434a-a2cb-459e490d0442" />
