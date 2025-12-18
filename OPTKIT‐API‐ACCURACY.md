@@ -56,6 +56,8 @@ Neofetch output of the machine executed is given below.
 | **Elapsed (Wall) Time** | 12.245s |
 
 ### OPTKIT output
+`optkit-cli --bench core-scaling -m topdown_l1 -- ./mg.C.x`
+`optkit-cli report */*`
 | Metric Name | Value (%) | Data Type | Type |
 | :--- | :--- | :--- | :--- |
 | **Backend Bound** | 85.83% | double | metric |
