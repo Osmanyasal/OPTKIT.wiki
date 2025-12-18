@@ -140,7 +140,7 @@ EP - Embarrassingly Parallel
 
 ### OPTKIT output
 
-`optkit-cli --bench core-scaling -m topdown_l1 -- ./mg.C.x`
+`optkit-cli --bench core-scaling -m topdown_l1 -- ./ep.C.x`
 
 | Metric Name       | Value (%) | Data Type | Type   |
 | :---              | :---      | :---      | :---   |
@@ -198,5 +198,61 @@ CG - Conjugate Gradient, **irregular memory access and communication**
 `optkit-cli stat --bench core-scaling -m carm -- ./mg.C.x`
 
 `optkit-cli report */*`
+
 <img width="1000" height="640" alt="carm_roofline_AVX2" src="https://github.com/user-attachments/assets/e9bdc1ec-b8dd-4b16-8fdc-7270cdc1c409" />
+
+***
+
+# SKL (Skylake)
+
+`lscpu` output of the system is given below
+
+| Field              | Value                                      |
+| :---               | :---                                       |
+| **Architecture**   | x86_64                                     |
+| **CPU op-mode(s)** | 32-bit, 64-bit                             |
+| **Byte Order**     | Little Endian                              |
+| **CPU(s)**         | 36                                         |
+| **On-line CPU(s)** | 0-35                                       |
+| **Thread(s) per core** | 1                                     |
+| **Core(s) per socket** | 18                                    |
+| **Socket(s)**      | 2                                          |
+| **NUMA node(s)**   | 2                                          |
+| **Vendor ID**      | GenuineIntel                               |
+| **CPU family**     | 6                                          |
+| **Model**          | 85                                         |
+| **Model name**     | Intel(R) Xeon(R) Gold 6240 CPU @ 2.60GHz   |
+| **Stepping**       | 7                                          |
+| **CPU MHz**        | 3300.000                                   |
+| **CPU max MHz**    | 2601.0000                                  |
+| **CPU min MHz**    | 1000.0000                                  |
+| **BogoMIPS**       | 5200.00                                    |
+| **Virtualization** | VT-x                                       |
+| **L1d cache**      | 32K                                        |
+| **L1i cache**      | 32K                                        |
+| **L2 cache**       | 1024K                                      |
+| **L3 cache**       | 25344K                                     |
+| **NUMA node0 CPU(s)** | 0-17                                   |
+| **NUMA node1 CPU(s)** | 18-35                                  |
+
+
+
+## EP Bench
+
+EP - Embarrassingly Parallel
+
+### OPTKIT output
+
+`optkit-cli --bench core-scaling -m topdown_l1 -- ./ep.C.x`
+
+| Metric Name       | Value (%) | Data Type | Type   |
+| :---              | :---      | :---      | :---   |
+| **Backend Bound**    | 31.58%   | double    | metric |
+| **Frontend Bound**   | 6.30%    | double    | metric |
+| **Bad Speculation**  | 23.20%   | double    | metric |
+| **Retiring**         | 38.92%   | double    | metric |
+
+`optkit-cli report */*`
+
+<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/a8f75f5a-34d9-4106-9848-7255c7de77c5" />
 
