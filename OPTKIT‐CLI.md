@@ -1,4 +1,4 @@
-`optkit-CLI` is cli counterparts of the OPTKIT library. It has similar semantics with `linux perf` tool.
+`optkit-cli` is cli counterparts of the OPTKIT library. It has similar semantics with `linux perf` tool.
 
 Here's the building steps
 
