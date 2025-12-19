@@ -392,16 +392,15 @@ CG - Conjugate Gradient, **irregular memory access and communication**
 
 | Metric Name          | Value (%) | Data Type | Type   |
 | :---                 | :---      | :---      | :---   |
-| **Backend Bound**    | 40.28%    | double    | metric |
-| **Frontend Bound**   | 4.62%     | double    | metric |
-| **Bad Speculation**  | 35.45%    | double    | metric |
-| **Retiring**         | 19.64%    | double    | metric |
-
+| **Backend Bound**    | 81.06%    | double    | metric |
+| **Frontend Bound**   | 2.06%     | double    | metric |
+| **Bad Speculation**  | 1.14%     | double    | metric |
+| **Retiring**         | 15.74%    | double    | metric |
 
 
 `optkit-cli report */*`
  
-<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/2fccc7ac-9599-48df-b541-0ca525c08d15" />
+<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/7544380b-3fd1-454a-998d-e5e693088596" />
 
 
 
