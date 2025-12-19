@@ -202,6 +202,211 @@ CG - Conjugate Gradient, **irregular memory access and communication**
 <img width="1000" height="640" alt="carm_roofline_AVX2" src="https://github.com/user-attachments/assets/e9bdc1ec-b8dd-4b16-8fdc-7270cdc1c409" />
 
 ***
+# Intel ICL (IceLake)
+
+| Field                   | Value                                          |
+| :---                    | :---                                           |
+| **Architecture**        | x86_64                                         |
+| **CPU op-mode(s)**      | 32-bit, 64-bit                                 |
+| **Byte Order**          | Little Endian                                  |
+| **CPU(s)**              | 64                                             |
+| **On-line CPU(s)**      | 0-63                                           |
+| **Thread(s) per core**  | 1                                              |
+| **Core(s) per socket**  | 32                                             |
+| **Socket(s)**           | 2                                              |
+| **NUMA node(s)**        | 2                                              |
+| **Vendor ID**           | GenuineIntel                                   |
+| **CPU family**          | 6                                              |
+| **Model**               | 106                                            |
+| **Model name**          | Intel(R) Xeon(R) Gold 6338 CPU @ 2.00GHz       |
+| **Stepping**            | 6                                              |
+| **CPU MHz**             | 2000.000                                       |
+| **CPU max MHz**         | —                                              |
+| **CPU min MHz**         | —                                              |
+| **BogoMIPS**            | 4000.00                                        |
+| **Virtualization**      | —                                              |
+| **L1d cache**           | 48K                                            |
+| **L1i cache**           | 32K                                            |
+| **L2 cache**            | 1280K                                          |
+| **L3 cache**            | 49152K                                         |
+| **NUMA node0 CPU(s)**   | 0-31                                           |
+| **NUMA node1 CPU(s)**   | 32-63                                          |
+
+
+## IS Bench
+IS - Integer Sort, **random memory access**
+
+### Linux perf output
+
+`perf stat ./is.C.x`
+
+| Raw Count        | Event Name              | Comment |
+| :---             | :---                    | :---    |
+| 34,145.39 ms     | `task-clock`            | 31.840 CPUs utilized |
+| 93               | `context-switches`      | 2.724 /sec |
+| 0                | `cpu-migrations`        | 0.000 /sec |
+| 2,355            | `page-faults`           | 68.970 /sec |
+| 88,571,612,560   | `cycles`                | 2.594 GHz |
+| 64,436,631,191   | `instructions`          | 0.73 insn per cycle |
+| 6,544,959,144    | `branches`              | 191.679 M/sec |
+| 225,494          | `branch-misses`         | 0.00% of all branches |
+| 442,858,062,800  | `slots`                 | 12.970 G/sec |
+| 72,210,262,630   | `topdown-retiring`      | 16.3% retiring |
+| 5,645,657,219    | `topdown-bad-spec`      | 1.3% bad speculation |
+| 3,097,948,296    | `topdown-fe-bound`      | 0.7% frontend bound |
+| 362,263,737,620  | `topdown-be-bound`      | 81.7% backend bound |
+ 
+### OPTKIT output
+
+`optkit-cli --bench core-scaling -m topdown_l1 -- ./is.C.x`
+
+| Metric Name          | Value (%)   | Data Type | Type   |
+| :---                 | :---        | :---      | :---   |
+| **Backend Bound**    | 84.91%      | double    | metric |
+| **Frontend Bound**   | 0.78%       | double    | metric |
+| **Bad Speculation**  | 0.16%       | double    | metric |
+| **Retiring**         | 14.15%      | double    | metric |
+
+<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/32c819d1-5553-4c8d-86df-d71bf78430fe" />
+
+
+
+***
+
+## MG Bench
+
+MG - Multi-Grid on a sequence of meshes, long- and short-distance communication, **memory intensive**
+
+### Linux perf output
+
+`perf stat ./mg.C.x`
+
+| Raw Count              | Event Name              | Comment |
+| :---                   | :---                    | :---    |
+| 127,306.11 ms          | `task-clock`            | 31.946 CPUs utilized |
+| 345                    | `context-switches`      | 2.710 /sec |
+| 0                      | `cpu-migrations`        | 0.000 /sec |
+| 9,335                  | `page-faults`           | 73.327 /sec |
+| 330,215,679,474        | `cycles`                | 2.594 GHz |
+| 245,097,442,886        | `instructions`          | 0.74 insn per cycle |
+| 14,844,600,587         | `branches`              | 116.606 M/sec |
+| 40,311,357             | `branch-misses`         | 0.27% of all branches |
+| 1,651,078,397,370      | `slots`                 | 12.969 G/sec |
+| 225,723,709,132        | `topdown-retiring`      | 13.6% retiring |
+| 37,629,803,005         | `topdown-bad-spec`      | 2.3% bad speculation |
+| 17,667,640,443         | `topdown-fe-bound`      | 1.1% frontend bound |
+| 1,379,041,033,626      | `topdown-be-bound`      | 83.1% backend bound |
+
+
+### OPTKIT output
+
+`optkit-cli --bench core-scaling -m topdown_l1 -- ./mg.C.x`
+
+| Metric Name          | Value (%) | Data Type | Type   |
+| :---                 | :---      | :---      | :---   |
+| **Backend Bound**    | 86.65%    | double    | metric |
+| **Frontend Bound**   | 1.08%     | double    | metric |
+| **Bad Speculation**  | 0.17%     | double    | metric |
+| **Retiring**         | 12.10%    | double    | metric |
+
+
+`optkit-cli report */*`
+
+<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/30a813da-a27b-43d1-ac0d-e6a4c75583e4" />
+
+
+***
+
+
+## EP Bench
+
+EP - Embarrassingly Parallel
+
+### Linux perf output
+
+`perf stat ./ep.C.x`
+
+| Raw Count              | Event Name              | Comment |
+| :---                   | :---                    | :---    |
+| 221,543.09 ms          | `task-clock`            | 31.802 CPUs utilized |
+| 474                    | `context-switches`      | 2.140 /sec |
+| 2                      | `cpu-migrations`        | 0.009 /sec |
+| 39,560                 | `page-faults`           | 178.566 /sec |
+| 574,931,877,396        | `cycles`                | 2.595 GHz |
+| 646,404,249,146        | `instructions`          | 1.12 insn per cycle |
+| 72,404,053,848         | `branches`              | 326.817 M/sec |
+| 5,174,103,923          | `branch-misses`         | 7.15% of all branches |
+| 2,874,659,386,980      | `slots`                 | 12.976 G/sec |
+| 664,368,762,427        | `topdown-retiring`      | 22.9% retiring |
+| 1,191,775,414,209      | `topdown-bad-spec`      | 41.1% bad speculation |
+| 154,223,939,245        | `topdown-fe-bound`      | 5.3% frontend bound |
+| 886,990,787,071        | `topdown-be-bound`      | 30.6% backend bound |
+
+
+### OPTKIT output
+
+`optkit-cli --bench core-scaling -m topdown_l1 -- ./ep.C.x`
+
+| Metric Name          | Value (%) | Data Type | Type   |
+| :---                 | :---      | :---      | :---   |
+| **Backend Bound**    | 40.28%    | double    | metric |
+| **Frontend Bound**   | 4.62%     | double    | metric |
+| **Bad Speculation**  | 35.45%    | double    | metric |
+| **Retiring**         | 19.64%    | double    | metric |
+
+ 
+`optkit-cli report */*`
+ 
+<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/f5a65818-1dbc-4268-ae5f-b19a17747495" />
+
+
+
+## CG Bench
+
+CG - Conjugate Gradient, **irregular memory access and communication**
+
+### Linux perf output
+
+`perf stat ./cg.C.x`
+
+| Raw Count              | Event Name              | Comment |
+| :---                   | :---                    | :---    |
+| 241,450.03 ms          | `task-clock`            | 31.798 CPUs utilized |
+| 453                    | `context-switches`      | 1.876 /sec |
+| 0                      | `cpu-migrations`        | 0.000 /sec |
+| 13,232                 | `page-faults`           | 54.802 /sec |
+| 616,222,621,406        | `cycles`                | 2.552 GHz |
+| 677,645,524,747        | `instructions`          | 1.10 insn per cycle |
+| 99,846,361,370         | `branches`              | 413.528 M/sec |
+| 505,061,304            | `branch-misses`         | 0.51% of all branches |
+| 3,081,113,107,030      | `slots`                 | 12.761 G/sec |
+| 551,284,384,420        | `topdown-retiring`      | 17.8% retiring |
+| 146,484,840,781        | `topdown-bad-spec`      | 4.7% bad speculation |
+| 64,116,102,764         | `topdown-fe-bound`      | 2.1% frontend bound |
+| 2,342,901,804,493      | `topdown-be-bound`      | 75.5% backend bound |
+
+
+### OPTKIT output
+
+`optkit-cli --bench core-scaling -m topdown_l1 -- ./cg.C.x`
+
+| Metric Name          | Value (%) | Data Type | Type   |
+| :---                 | :---      | :---      | :---   |
+| **Backend Bound**    | 40.28%    | double    | metric |
+| **Frontend Bound**   | 4.62%     | double    | metric |
+| **Bad Speculation**  | 35.45%    | double    | metric |
+| **Retiring**         | 19.64%    | double    | metric |
+
+
+
+`optkit-cli report */*`
+ 
+<img width="1100" height="600" alt="topdown_blocksl1" src="https://github.com/user-attachments/assets/2fccc7ac-9599-48df-b541-0ca525c08d15" />
+
+
+
+
+***
 
 # Intel SKL (Skylake)
 
