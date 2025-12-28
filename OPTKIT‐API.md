@@ -24,6 +24,10 @@ By combining both `perf_event_open` and `msr-safe`, OPTKIT offers a comprehensiv
 
 These entries list several macros provided by OPTKIT. All of them use RAII (except frequency settings which take place immediately), so each one automatically measures the scope in which it’s defined.
 
+Note: The *_SAMPLING macros spawn a separate thread that calls `read_and_store()` once per second which is by default called on dtor of the class. Because each read resets the counters by default, this mechanism prevents counter overflow during very long execution periods. If you expect a section to run for a long time, using the *_SAMPLING variant may be appropriate. However, creating an extra thread introduces additional overhead and can slightly perturb execution, so for shorter or more sensitive sections, using the regular macros is recommended.
+
+
+
 ```cpp
 #include <optkit.hh>
 int main(){ 
@@ -33,11 +37,16 @@ int main(){
     
     // ****** CPU Energy Monitoring ********* //
     OPTKIT_CPU_ENERGY("block_name"); 
+    OPTKIT_CPU_ENERGY_SAMPLING("block_name"); 
     
     // ****** PMU Event Monitoring ********* //
     OPTKIT_CPU_EVENTS("block_name", optkit::metrics::performance::cpu_metrics::*);
     OPTKIT_CPU_EVENTS("block_name", optkit::metrics::performance::cpu_metrics::*);
     OPTKIT_CPU_BLOCK_EVENTS("block_name", optkit::metrics::performance::cpu_metrics::*);
+
+    OPTKIT_CPU_EVENTS_SAMPLING("block_name", optkit::metrics::performance::cpu_metrics::*);
+    OPTKIT_CPU_BLOCK_EVENTS_SAMPLING("block_name", optkit::metrics::performance::cpu_metrics::*);
+    OPTKIT_CPU_GROUP_EVENTS_SAMPLING("block_name", optkit::metrics::performance::cpu_metrics::*);
 
     // ****** GPU Event Monitoring ********* //
     OPTKIT_GPU_EVENTS("block_name", optkit::metrics::performance::gpu_metrics::*);
