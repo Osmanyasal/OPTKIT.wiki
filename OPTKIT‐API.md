@@ -35,6 +35,9 @@ int main(){
     OPTKIT_INIT();  // it will create json files for each block and prints results there.
     OPTKIT_INIT(false); // it won't create json files, prints std::cout instead
     
+    // ****** Callstack Analysis ********* //
+    OPTKIT_CALLSTACK_PROFILER("block_name");
+
     // ****** CPU Energy Monitoring ********* //
     OPTKIT_CPU_ENERGY("block_name"); 
     OPTKIT_CPU_ENERGY_SAMPLING("block_name"); 
