@@ -43,8 +43,7 @@ python3 frequency.py
 
 Supporting files:
 
-- `workload.py`: shared workload helpers
-- `test_perf.py`: older template / scratchpad (kept for reference)
+- `workload.py`: shared workload helpers 
 
 ## Engine lifecycle
 
