@@ -56,10 +56,11 @@ optkit_py.finalize()
 
 ## Profiling modules (start/stop)
 
-All profilers follow **stack** semantics: each `start()` pushes a new profiler instance; `stop()` pops the most recent one.
+All profilers follow **stack** semantics: each `start(<block_name>)` pushes a new profiler instance; `stop()` pops the most recent one.
 
 ### Perf (CPU PMU)
 
+What metrics and events are available can be listed with `optkit-cli list cpu` utility command.
 ```py
 optkit_py.perf.start("block", metrics=["carm"], events=[])
 # ... workload ...
